@@ -1,0 +1,695 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Japan Honeymoon Itinerary&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Serene Sakura --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: The application is designed as a single-page interactive itinerary. A sticky navigation bar allows users to quickly jump to any day's plan or the essential pre-trip checklist. The core interaction is a tab-based system where clicking a day reveals its detailed schedule, keeping the interface clean and focused. This structure was chosen to prevent overwhelming the user with a long scroll of 16 days of dense information. It allows for easy comparison between days and a clear sense of progression. Each day's plan is broken into a logical Morning/Afternoon/Evening flow, with integrated transport and dining tips to optimize time, directly addressing the user's primary goal of an efficient, action-packed trip. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices: Report Info: Daily activities, transport, dining. -&gt; Goal: Organize complex daily schedules. -&gt; Presentation Method: Tabbed content cards for each day, using structured HTML/Tailwind CSS for layout. -&gt; Interaction: Clickable day tabs to reveal details. -&gt; Justification: This method is highly intuitive and prevents information overload, making a dense 16-day plan easily digestible on any device. For cultural experiences like Sumo or Geisha shows, the information is presented as an event with booking details, making it actionable. No charts are needed; the focus is on a clear, organized textual and structural presentation. -&gt; Library/Method: Vanilla JavaScript for tab functionality, Tailwind CSS for styling. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; background-color: #fdfaf8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1, h2, h3 { font-family: 'Playfair Display', serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-active { background-color: #D1A6A0; color: #ffffff; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-inactive { background-color: #f1e9e8; color: #5a3a35; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.content-section { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.content-active { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.day-card { border-left: 4px solid #D1A6A0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar { width: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track { background: #f1e9e8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb { background: #D1A6A0; border-radius: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-gray-800"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 md:p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-6xl text-[#5a3a35] mb-2"&gt;A Honeymoon in the Land of the Rising Sun&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg text-gray-600"&gt;Your Personal Itinerary: March 1st - March 16th, 2026&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;nav class="sticky top-0 z-10 bg-[#fdfaf8]/80 backdrop-blur-md p-2 mb-8 rounded-lg shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-wrap justify-center gap-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('pre-trip')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Pre-Trip&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day1')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 1&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day2')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 2&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day3')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 3&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day4')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 4&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day5')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 5&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day6')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 6&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day7')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 7&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day8')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 8&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day9')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 9&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day10')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 10&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day11')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 11&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day12')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 12&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day13')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 13&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day14')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 14&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day15')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 15&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showContent('day16')" class="nav-tab px-3 py-1 rounded-full transition-colors duration-300"&gt;Day 16&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main id="itinerary-content"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="pre-trip" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-4 text-[#5a3a35]"&gt;Pre-Trip Essentials Checklist&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="mb-6 text-gray-600"&gt;This section outlines the crucial arrangements to make before your departure. Proper planning is key to a smooth and stress-free journey, allowing you to focus on enjoying your honeymoon from the moment you land.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Japan Rail (JR) Pass&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Order this 1-2 months in advance. A 14-day pass is highly recommended for this itinerary. Activate it on Day 3 to cover all your major Shinkansen (bullet train) journeys.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Accommodation&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Book hotels 4-6 months out, especially for popular areas and ryokans with Fuji views, which get booked up very quickly.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Pocket WiFi / SIM Card&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Book a pocket WiFi router for pickup at the airport or get an eSIM. Constant connectivity is vital for navigation and translations.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Special Activity Tickets&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Book Tokyo Disneyland, Sumo tickets (sales open ~1 month prior and sell out fast!), Geisha performance, and any special exhibitions as soon as they become available.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Currency&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;While cards are widely accepted, Japan is still a cash-heavy society. Have a good amount of Japanese Yen (JPY) on hand for smaller shops, food stalls, and entrance fees.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="bg-[#f1e9e8]/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-lg mb-2"&gt;✓ Suica / Pasmo Card&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;These are rechargeable IC cards for local transport (subways, buses). You can get these from machines at the airport station or add them to your phone's digital wallet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day1" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 1: Arrival in the Neon Metropolis (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="mb-6 text-gray-500"&gt;March 1st, Sunday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="mb-6 text-gray-600"&gt;Welcome to Japan! Today is about settling in after your long flight. You'll navigate the airport, travel to your hotel in the bustling heart of Tokyo, and get your first taste of the city's incredible energy with a visit to a sky-high viewpoint for dazzling panoramic views.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Arrival &amp; Transfer&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Land at Narita (NRT) or Haneda (HND) Airport. Clear immigration, collect luggage, and pick up your pocket WiFi.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Narita Express (N'EX) to Shinjuku/Shibuya or the Limousine Bus directly to your hotel. This is the most comfortable option with luggage.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Check into your hotel, drop off your bags, and freshen up.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: A Sky-High Welcome&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Head to the Tokyo Metropolitan Government Building in Shinjuku. The free observation decks offer breathtaking 360-degree views of the city. (Closes at 10:00 PM).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For dinner, explore the tiny, atmospheric ramen and yakitori stalls in Omoide Yokocho (Memory Lane) near Shinjuku Station. A truly authentic first meal.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Night: Shinjuku Exploration&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Take a short walk through the vibrant, neon-lit streets of Kabukicho, Tokyo's entertainment district, just to soak in the atmosphere.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Accommodation: Tokyo Leg 1 (Near Metro)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;5-Star:&lt;/strong&gt; Park Hyatt Tokyo (iconic views, luxurious), Keio Plaza Hotel (excellent service, direct airport bus access).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;4-Star:&lt;/strong&gt; Hotel Gracery Shinjuku (the "Godzilla hotel", fantastic location), Shibuya Excel Hotel Tokyu (right above Shibuya station).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day2" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 2: Youth Culture &amp; Serene Spirits (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 2nd, Monday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Today you'll dive into the dynamic contrasts of Tokyo. The morning is dedicated to tranquility at a major shrine dedicated to an emperor, followed by an afternoon immersed in the trend-setting youth fashion of Harajuku and the world-famous organized chaos of the Shibuya Scramble crossing.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Imperial Serenity&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the JR Yamanote Line to Harajuku Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk through the forested grounds to Meiji Jingu Shrine, a peaceful oasis dedicated to Emperor Meiji and Empress Shoken. (Open sunrise to sunset).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Pop Culture &amp; Shopping&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Stroll down Takeshita Street in Harajuku, the epicenter of quirky youth fashion. Try a giant rainbow candy floss or a delicious crepe.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For lunch, find a table at Sakura Tei for fun, cook-it-yourself okonomiyaki and monjayaki (savory pancakes).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Explore Omotesando, often called Tokyo's Champs-Élysées, known for its high-end boutiques and stunning architecture.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: The World's Busiest Crossing&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Walk or take the JR line one stop from Harajuku to Shibuya.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Witness the incredible Shibuya Scramble crossing. For the best view, grab a coffee at the Starbucks on the second floor of the Tsutaya building.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Say hello to the loyal Hachiko dog statue outside the station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For dinner, Shibuya has endless options. Try Ichiran for a classic (and private) ramen booth experience or Uobei Shibuya Dogenzaka for a fun, high-speed conveyor belt sushi.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Alternatives &amp; Options&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Instead of Harajuku:&lt;/strong&gt; Visit the Nezu Museum in Omotesando for its beautiful collection of Japanese and East Asian art and a stunning garden.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For a different view:&lt;/strong&gt; Head up to Shibuya Sky for a breathtaking, modern observation deck experience (booking recommended).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day3" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 3: Old Tokyo &amp; Electric Dreams (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 3rd, Tuesday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Experience a journey through time today. Start in Asakusa, the heart of old Tokyo, with its magnificent temple and traditional market stalls. In the afternoon, you'll be transported to the future in Akihabara, the world's foremost hub for anime, manga, and electronics.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Asakusa's Grand Temple&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Tokyo Metro Ginza Line to Asakusa Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk through the Kaminarimon (Thunder Gate) and down Nakamise-dori, a bustling street lined with traditional snack and souvenir shops, leading to Senso-ji Temple, Tokyo's oldest temple.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Consider a short rickshaw ride around the area for a fun, guided experience.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Anime &amp; Arcades&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Ginza Line from Asakusa to Suehirocho station, which is at the north end of Akihabara.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For lunch in Asakusa before you leave, try Daikokuya Tempura for their famous tendon (tempura on rice).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Explore Akihabara Electric Town. Dive into multi-story arcades like Taito Station or SEGA, browse manga at Mandarake, and visit the massive Yodobashi Camera electronics store.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Watch Collector's Paradise&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Akihabara, take the JR Chuo-Sobu Line to Nakano Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit Nakano Broadway (closes around 8:00 PM). This shopping complex is a hidden gem for collectors, especially for vintage and luxury watches. Spend 1-2 hours browsing.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For dinner, head back to Shinjuku and try Din Tai Fung for world-class dumplings or explore the restaurant floors of the Takashimaya department store for a wide variety of high-quality options.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Alternatives &amp; Options&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Instead of Akihabara:&lt;/strong&gt; Visit the Ueno Park area, which hosts several excellent museums like the Tokyo National Museum and Ueno Royal Museum, as well as the Ueno Zoo.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For a panoramic view:&lt;/strong&gt; A Sumida River cruise from Asakusa offers unique views of the city skyline and bridges, ending at the beautiful Hamarikyu Gardens.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day4" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 4: The Happiest Place on Earth (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 4th, Wednesday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Indulge your inner child with a full day of magic and fantasy at Tokyo Disneyland. A classic honeymoon experience, you'll enjoy world-class parades, thrilling rides, and the impeccable attention to detail and service that makes the Tokyo resort unique.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;All Day: Disneyland Magic&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Tokyo Station, take the JR Keiyo Line or Musashino Line to Maihama Station. The park entrance is a short walk away.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Spend the entire day at Tokyo Disneyland. (Typically 9:00 AM - 9:00 PM).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Booking:&lt;/strong&gt; Tickets MUST be purchased online in advance. They sell out weeks, sometimes months, ahead.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Tips:&lt;/strong&gt; Arrive before the park opens. Download the Tokyo Disney Resort App to check wait times and show schedules. Don't miss the unique flavored popcorn!&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Lunch and dinner will be inside the park. Enjoy themed meals at restaurants like the Queen of Hearts Banquet Hall or grab classic park snacks. Make reservations for table-service restaurants via the app.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Alternatives &amp; Options&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For a different kind of magic:&lt;/strong&gt; If you secure tickets 3 months in advance, visit the Ghibli Museum in Mitaka for a whimsical journey into the world of Studio Ghibli.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For thrill-seekers:&lt;/strong&gt; Choose Tokyo DisneySea instead. It's a unique park with more intense rides and themes, often considered more adult-oriented.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day5" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 5: Majestic Fuji &amp; Onsen Bliss (Kawaguchiko)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 5th, Thursday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Today you'll leave the city behind and travel to the stunning Fuji Five Lakes region. The goal is to witness the iconic Mount Fuji in all its glory. The day culminates in the ultimate Japanese relaxation experience: a stay at a traditional ryokan with a private onsen hot spring bath.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Journey to the Mountain&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Fuji Excursion limited express train from Shinjuku directly to Kawaguchiko Station (approx. 2 hours). This is the easiest and most scenic route.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Upon arrival, store your luggage in a station locker or have your ryokan pick it up.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Have lunch near the station. Hoto Fudo is famous for Hoto noodles, a hearty local specialty.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Lakeside Views&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Take the Mt. Fuji Panoramic Ropeway for stunning views of Lake Kawaguchiko and Mt. Fuji.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Afterwards, take a sightseeing cruise on the lake for a different perspective of the mountain.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Ryokan &amp; Onsen Experience #1&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Check into your ryokan. This is a traditional Japanese inn experience. You'll have tatami mat rooms and sleep on comfortable futons.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Enjoy a private onsen (hot spring bath). Many high-end ryokans offer rooms with their own private onsen on the balcony, offering incredible views of Mt. Fuji. This is a must for a honeymoon!&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Dinner will be a magnificent multi-course kaiseki meal served at your ryokan, showcasing seasonal and local ingredients.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Accommodation: Kawaguchiko&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;5-Star Ryokan:&lt;/strong&gt; Kozantei Ubuya (renowned for incredible in-room onsen views of Fuji), Hoshinoya Fuji (a unique luxury glamping concept).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;4-Star Ryokan:&lt;/strong&gt; Fuji Lake Hotel (long-standing hotel with great facilities), Shuhokaku Kogetsu (also boasts fantastic lake and mountain views).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day6" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 6: Pagodas, Shopping &amp; Travel to Kyoto&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 6th, Friday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Start the day with one of Japan's most photographed scenes before indulging in some retail therapy. You'll visit a famous pagoda with Mt. Fuji as the backdrop, then head to a massive outlet mall for your first round of shopping before embarking on the bullet train to Kyoto, the cultural capital.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Iconic Views&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Wake up for sunrise views of Mt. Fuji from your room. Enjoy a traditional Japanese breakfast at your ryokan.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take a short train ride from Kawaguchiko to Shimo-Yoshida Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Climb the steps to the Chureito Pagoda. The view of the pagoda with Mt. Fuji in the background is breathtaking (best in the morning light).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Shopping Spree (0.5 Day)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Kawaguchiko Station, take the direct highway bus to Gotemba Premium Outlets (approx. 1.5 hours).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Spend a few hours shopping. This is one of Japan's largest outlet malls with a huge variety of brands, and often, great views of Mt. Fuji on a clear day.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Have lunch at one of the many restaurants in the outlet mall's food court.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Bullet Train to Kyoto&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Gotemba Outlets, take the shuttle bus to Gotemba Station. Then, take a local train to Mishima Station. At Mishima, you will board the Tokaido Shinkansen (bullet train) to Kyoto. (Total journey approx. 3 hours). Activate your JR Pass today if you haven't already.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Arrive in Kyoto, check into your hotel.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For a simple but delicious dinner near Kyoto Station, explore the "Kyoto Ramen Koji" (Ramen Street) on the 10th floor of the station building.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Accommodation: Kyoto&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;5-Star:&lt;/strong&gt; The Ritz-Carlton Kyoto (exquisite luxury on the river), Park Hyatt Kyoto (stunning design adjacent to Yasaka Pagoda).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;4-Star:&lt;/strong&gt; Hotel Kanra Kyoto (blends modern design with traditional Japanese elements), The Thousand Kyoto (sleek and modern, right by the station).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day7" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 7: Temples, Geishas &amp; Tea (Kyoto)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 7th, Saturday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Immerse yourselves in the heart of traditional Japan. Today is dedicated to exploring the beautifully preserved streets of Eastern Kyoto, visiting one of the country's most celebrated temples, participating in a formal tea ceremony, and hoping for a glimpse of a geisha in the famous Gion district.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: The "Pure Water Temple"&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Kyoto Station, take bus number 206 or 100 to the Gojo-zaka or Kiyomizu-michi stop.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk up the charming, shop-lined streets to Kiyomizu-dera Temple. Famous for its wooden stage that juts out from the mountainside, offering incredible views of the city. (Opens at 6:00 AM).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Historic Streets &amp; Tea Ceremony&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Stroll through the Higashiyama District, exploring the narrow stone-paved lanes of Sannenzaka and Ninenzaka, filled with traditional wooden buildings.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Lunch at Hisago, a local favorite famous for its oyakodon (chicken and egg rice bowl).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Participate in a traditional Japanese Tea Ceremony. Book a private or small group session in advance at a place like Camellia Flower Teahouse or Tea Ceremony Ju-An for an authentic experience.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Geisha Spotting in Gion&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk through Yasaka Shrine and Maruyama Park.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; As dusk falls, wander through the Gion district, particularly Hanamikoji Street and the Shirakawa Area. This is your best chance to spot a Geiko (Kyoto dialect for geisha) or Maiko (apprentice) on their way to an appointment. Remember to be respectful and not block their path.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; For an unforgettable cultural performance, book tickets for a show at Gion Corner, which showcases several traditional Japanese arts, including a brief geisha dance.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For dinner, explore the narrow alley of Pontocho, which runs parallel to the Kamo River and is filled with excellent restaurants. Try a place with a river view.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day8" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 8: Golden Pavilions &amp; Bamboo Groves (Kyoto)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 8th, Sunday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Today you'll visit two of Kyoto's most iconic and visually stunning sights. In the morning, marvel at the glittering Golden Pavilion reflected in its pond. In the afternoon, you'll travel to the western outskirts of Kyoto to walk through the world-famous Arashiyama Bamboo Grove.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: The Golden Pavilion&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take bus number 101 or 205 from Kyoto Station to the Kinkakuji-michi bus stop.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit Kinkaku-ji Temple (The Golden Pavilion). The top two floors of this Zen temple are completely covered in gold leaf. Go early to avoid the biggest crowds. (Opens at 9:00 AM).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Nearby, visit Ryoan-ji Temple, famous for its enigmatic rock garden.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Whispering Bamboos&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From the Kinkaku-ji area, you may need a combination of bus and train (e.g., bus to a JR station, then JR Sagano Line to Saga-Arashiyama Station) or a taxi for the most direct route.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Have lunch in Arashiyama. Many restaurants line the main street. Try some yudofu (simmered tofu), a local specialty.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk through the famous Arashiyama Bamboo Grove. The path can be crowded, but the towering bamboo stalks create a magical atmosphere.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit the nearby Tenryu-ji Temple, a UNESCO World Heritage site with a beautiful garden.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; If time permits, cross the picturesque Togetsukyo Bridge.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Relaxed Dinner&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the JR Sagano line back to Kyoto Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Enjoy a relaxed dinner in the area of your hotel or explore the Porta Dining complex underneath Kyoto Station for a vast selection of eateries.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Alternatives &amp; Options&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For hikers/photographers:&lt;/strong&gt; Instead of Kinkaku-ji, spend the morning at Fushimi Inari Shrine, famous for its thousands of vibrant red torii gates winding up a mountain. It's a truly iconic Japan experience.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For a unique experience:&lt;/strong&gt; In Arashiyama, visit the Iwatayama Monkey Park to see Japanese macaques up close with great views over the city.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day9" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 9: Sacred Deer &amp; Osaka's Bright Lights&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 9th, Monday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Check out of your Kyoto hotel and take a memorable day trip to Nara, Japan's first permanent capital. Here you'll encounter friendly (and very bowed-to) sacred deer and witness one of the world's largest bronze Buddha statues, before continuing on to Japan's vibrant kitchen, Osaka.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: A Day Trip to Nara&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; From Kyoto Station, take the JR Nara Line to Nara Station (approx. 45 mins). Store your luggage in lockers at the station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk to Nara Park, where you'll be greeted by hundreds of free-roaming deer. Considered messengers of the gods, they are very friendly. You can buy special "shika senbei" (deer crackers) to feed them.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: The Great Buddha&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit Todai-ji Temple, a magnificent wooden hall that houses a 15-meter tall bronze statue of the Buddha. It's an awe-inspiring sight.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For lunch in Nara, try Nakatanidou for its famous high-speed mochi pounding (and delicious mochi), then find a small restaurant for a simple meal.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; If time allows, wander up to Kasuga Taisha Shrine, famous for its thousands of bronze and stone lanterns.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Arrival in Osaka&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Retrieve your luggage and take the JR Yamatoji Line from Nara to Osaka Station (approx. 50 mins).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Check into your Osaka hotel.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity &amp; Food:&lt;/strong&gt; For your first night, dive straight into the sensory overload of Dotonbori. See the famous Glico Running Man sign, the giant crab, and other neon billboards. For dinner, feast on Osaka's specialties: takoyaki (octopus balls) and okonomiyaki (savory pancake) from street vendors or small restaurants.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Accommodation: Osaka&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;5-Star:&lt;/strong&gt; Conrad Osaka (stunning high-rise views), The St. Regis Osaka (classic luxury).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;4-Star:&lt;/strong&gt; Swissotel Nankai Osaka (incredibly convenient, located directly above Namba station), Hotel Nikko Osaka (great location in Shinsaibashi).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day10" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 10: Hollywood in Japan (Osaka)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 10th, Tuesday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Get ready for a full day of blockbuster thrills and immersive fantasy worlds at Universal Studios Japan (USJ). This is your chance to explore The Wizarding World of Harry Potter, experience the incredible Super Nintendo World, and enjoy a variety of high-octane rides and shows.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;All Day: Universal Studios Japan&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the JR Yumesaki Line (also called Sakurajima Line) to Universal City Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Spend the entire day at Universal Studios Japan. (Typically 9:00 AM - 9:00 PM).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Booking:&lt;/strong&gt; Buy tickets well in advance. Crucially, to guarantee entry to Super Nintendo World, you MUST purchase an Express Pass that includes timed entry or try for a Timed Entry eTicket on the official app once you are in the park (these run out fast!).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Tips:&lt;/strong&gt; Arrive before opening. An Express Pass is highly recommended to minimize wait times, especially for popular rides like Mario Kart and Harry Potter and the Forbidden Journey.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; All meals will be inside the park. Try the Three Broomsticks in Hogsmeade for a British pub feel and a butterbeer, or Kinopio's Cafe in Super Nintendo World for fun themed dishes.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Alternatives &amp; Options&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For Marine Life Lovers:&lt;/strong&gt; Spend the day at the Osaka Aquarium Kaiyukan, one of Japan's most spectacular aquariums, famous for its massive central tank with a whale shark.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;For City Explorers:&lt;/strong&gt; Discover more of Osaka. Visit Shitennoji Temple (one of Japan's oldest), climb the Umeda Sky Building for panoramic views, and explore the America-mura district for youth fashion and street art.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day11" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 11: Castles, Cuisine &amp; Sumo Clashes (Osaka)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 11th, Wednesday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Today combines history, food, and a truly unique Japanese sporting spectacle. You'll start at the magnificent Osaka Castle, then graze through "Osaka's Kitchen" at a bustling market, culminating in an exhilarating afternoon watching giant wrestlers collide at the Grand Sumo Tournament.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Osaka's Icon&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the JR Loop Line to Osakajokoen Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit the impressive Osaka Castle. Explore the beautiful grounds and climb to the top of the main keep for historical exhibits and views of the city.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Sumo Grand Tournament&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For lunch, take the subway to Nipponbashi Station and explore Kuromon Ichiba Market. Graze on fresh seafood, grilled scallops, Kobe beef skewers, and other delicacies.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; The sumo venue (EDION Arena Osaka) is in the Namba area, easily accessible by subway.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Attend the March Grand Sumo Tournament. Matches run all day, but the top-division wrestlers compete from around 2:00 PM to 6:00 PM. This is the main event.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Booking:&lt;/strong&gt; This is critical. Tickets go on sale about a month beforehand and sell out almost instantly. Use the official Nihon Sumo Kyokai website or a reputable third-party seller.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Retro Future&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; After the tournament, explore the nearby Shinsekai district, a retro area famous for the Tsutenkaku Tower.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For dinner, Shinsekai is the home of kushikatsu (deep-fried skewers of meat, seafood, and vegetables). Find a busy restaurant and remember the golden rule: no double-dipping in the communal sauce!&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day12" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 12: Return to Tokyo &amp; Ginza Glamour&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 12th, Thursday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Travel back to Tokyo on the swift Shinkansen for the final leg of your journey. After settling into your new hotel in the upscale Ginza district, you'll have a relaxed afternoon, perhaps exploring an innovative digital art museum before a sophisticated evening out.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Back to the Capital&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Tokaido Shinkansen from Shin-Osaka Station to Tokyo Station (approx. 2.5 hours). This will be your last long journey on the JR Pass.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Check into your Ginza-area hotel.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Digital Art Immersion&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Lunch in the Tokyo Station area. "Ramen Street" and "Kitchen Street" offer countless excellent choices.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the metro to Toyosu Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Immerse yourselves in the world of teamLab Planets TOKYO, a stunning museum where you walk through water and become one with the digital artworks. A fantastic sensory experience. (Booking online in advance is essential).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Sophisticated Sips &amp; Strolls&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Take a stroll down Chuo Dori, the main street in Ginza, famous for its department stores and luxury boutiques.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Ginza is a culinary paradise. For a special honeymoon dinner, consider booking at a high-end sushi restaurant like Kyubey or Sukiyabashi Jiro (reservations are extremely difficult), or opt for the excellent, more accessible Sushi Aoki.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; End the night with a perfectly crafted cocktail at a classic Ginza bar like Bar Lupin or Star Bar Ginza.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Accommodation: Tokyo Leg 2 (Near Ginza)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;5-Star:&lt;/strong&gt; The Peninsula Tokyo (unparalleled luxury and views), Imperial Hotel (a legendary institution).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;4-Star:&lt;/strong&gt; Mitsui Garden Hotel Ginza Premier (great value with stylish rooms and high-floor views), Millennium Mitsui Garden Hotel Tokyo (modern and perfectly located).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day13" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 13: The Grand Shopping Day (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 13th, Friday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;This day is fully dedicated to shopping! From the historic and luxurious department stores of Ginza to the trendy mega-stores of Shinjuku, you'll have ample time to find perfect souvenirs, high-end fashion, unique Japanese goods, and everything in between.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Ginza's Grand Dames&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Start at the iconic Ginza Wako building. Explore the grand department stores like Mitsukoshi (the oldest in Japan) and Matsuya. Don't miss their incredible basement food halls (depachika).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Visit the 12-story Uniqlo flagship store, Itoya for stationery lovers, and Hakuhinkan Toy Park.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Shinjuku's Giants&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Marunouchi subway line from Ginza to Shinjuku.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Have lunch in Shinjuku. The restaurant floors of department stores like Isetan or Takashimaya offer a huge, high-quality selection.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Explore the giants of Shinjuku: Isetan for high fashion, Takashimaya for everything under the sun (don't miss Tokyu Hands inside for creative goods), and BIC CAMERA or Yodobashi Camera for electronics.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Last Souvenirs &amp; Relaxed Dinner&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Finish your souvenir hunting. Don Quijote is a famous, chaotic discount store perfect for finding quirky Japanese snacks and goods.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; For your final dinner in Shinjuku, enjoy a memorable meal. Omoide Yokocho is great for a casual last yakitori, or try a Tonkatsu (breaded pork cutlet) restaurant like Tonkatsu Wako.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day14" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 14: A Relaxed Day &amp; Onsen #2 (Tokyo)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 14th, Saturday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Your last full day is for relaxation and enjoying a different side of the city. Visit the world's largest fish market for a fresh seafood breakfast, wander through a beautiful traditional garden, and then indulge in a final, relaxing onsen experience before your departure.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Market Wonders&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Hibiya or Oedo subway line to Tsukiji Station.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity &amp; Food:&lt;/strong&gt; Explore the Tsukiji Outer Market. The inner wholesale market has moved, but the outer market is still a vibrant maze of stalls selling fresh seafood, produce, and kitchenware. Have the freshest sushi breakfast of your life at a small counter like Sushi Dai or Daiwa Sushi (be prepared for a queue).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Garden Stroll&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Walk from Tsukiji to the nearby Hamarikyu Gardens. This beautiful landscape garden features tidal ponds and a traditional teahouse on an island where you can rest and enjoy a cup of matcha.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Evening: Final Onsen &amp; Packing&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; For a final onsen experience, visit a day spa. Thermae-Yu in Shinjuku is a large, modern complex with various baths. Or for something more traditional, try Saya no Yudokoro (requires a longer subway ride). This is a great way to relax before a long flight.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Enjoy a final, celebratory honeymoon dinner. Pick your favorite cuisine from the trip or try something new. Shabu-shabu or a high-end yakiniku (grilled meat) meal would be a wonderful choice.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Head back to the hotel to finish your packing.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day15" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 15: Sayonara, Japan!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 15th, Sunday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;Enjoy a final Japanese breakfast and some last-minute souvenir shopping before heading to the airport for your flight home, filled with wonderful memories of your honeymoon.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Morning: Last-Minute Errands&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; Enjoy a leisurely breakfast.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Activity:&lt;/strong&gt; If your flight is in the evening, you have time for some last-minute shopping at Tokyo Station's "Character Street" for cute souvenirs, or pick up beautifully packaged sweets to take home.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Food:&lt;/strong&gt; Have one last delicious lunch.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Afternoon: Departure&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Transport:&lt;/strong&gt; Take the Narita Express from Tokyo Station or the Limousine Bus from your hotel area directly to Narita (NRT) or Haneda (HND) Airport. Allow plenty of time.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="day16" class="content-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg shadow-md day-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl mb-1 text-[#5a3a35]"&gt;Day 16: Optional Extra Day&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-500"&gt;March 16th, Monday&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="mb-6 text-gray-600"&gt;This itinerary is for 15 days. If your trip extends to 16 days, this extra day can be inserted almost anywhere to slow the pace, or used for a special day trip. Here are some suggestions.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Option 1: Day trip from Tokyo&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Nikko:&lt;/strong&gt; A beautiful UNESCO World Heritage site in the mountains with ornate shrines and stunning nature.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Kamakura:&lt;/strong&gt; A coastal city known for its giant bronze Buddha statue and numerous temples.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-bold border-b-2 border-[#D1A6A0] pb-1 mb-3"&gt;Option 2: Extra day in Kyoto/Osaka&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside space-y-2 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Himeji Castle:&lt;/strong&gt; Take a day trip from Osaka or Kyoto to see Japan's most spectacular original castle, Himeji Castle (The White Heron).&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li&gt;&lt;strong&gt;Kinosaki Onsen:&lt;/strong&gt; For a dedicated onsen experience, take a day trip to this charming, old-fashioned hot spring town.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const contentSections = document.querySelectorAll('.content-section');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const navTabs = document.querySelectorAll('.nav-tab');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showContent(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>contentSections.forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (section.id === id) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>section.classList.add('content-active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>section.classList.remove('content-active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>navTabs.forEach(tab =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tab.getAttribute('onclick').includes(id)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tab.classList.add('tab-active');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tab.classList.remove('tab-inactive');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tab.classList.remove('tab-active');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tab.classList.add('tab-inactive');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo({ top: 0, behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>showContent('pre-trip');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
